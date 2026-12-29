@@ -1,0 +1,21 @@
+{% extends "shop/base.html" %}
+{% load money static %}
+{% block title %}Order #{{ order.number }}{% endblock %}
+{% block heading %}Order #{{ order.number }}{% endblock %}
+{% block content %}
+<p role="status">Status: <strong id="order-status" data-url="{% url 'order_status' order.pk %}">{{ order.status }}</strong></p>
+<ul>
+  {% for line in order.lines.all %}<li>{{ line.quantity }} x {{ line.name }} ({{ line.total|money }})</li>{% endfor %}
+</ul>
+{% if order.discount %}<p>Discount: -{{ order.discount|money }}</p>{% endif %}
+<p><strong>Total: {{ order.total|money }}</strong></p>
+<p>Delivering to {{ order.name }}, {{ order.address }}, {{ order.postcode }} on {{ order.delivery_date|date:"Y-m-d" }}</p>
+{% if not order.cancelled %}
+<form method="post" action="{% url 'order_cancel' order.pk %}" onsubmit="return confirm('Cancel this order?')">
+  {% csrf_token %}
+  <button class="plain">Cancel order</button>
+</form>
+{% endif %}
+<p><a href="{% url 'orders' %}">All orders</a></p>
+<script src="{% static 'shop/order.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,28 @@
+{{define "content"}}{{with .Data}}
+<form class="filters" action="/">
+  <label>Search<input type="search" name="q" value="{{.Query}}"></label>
+  <label>Category
+    <select name="category">
+      <option value="">All</option>
+      {{$selected := .Category}}
+      {{range .Categories}}<option{{if eq . $selected}} selected{{end}}>{{.}}</option>{{end}}
+    </select>
+  </label>
+  <button>Apply</button>
+</form>
+{{with .Added}}<p class="notice" role="status">{{.}} added to cart.</p>{{end}}
+{{if not .Products}}<p>No products found.</p>{{end}}
+<ul class="product-grid">
+  {{range .Products}}
+  <li class="product">
+    <h2>{{.Name}}</h2>
+    <p class="muted">{{.Category}}</p>
+    <p>{{money .Price}}</p>
+    <form method="post" action="/cart">
+      <input type="hidden" name="product" value="{{.ID}}">
+      {{if .InStock}}<button>Add to cart</button>{{else}}<button disabled>Sold out</button>{{end}}
+    </form>
+  </li>
+  {{end}}
+</ul>
+{{end}}{{end}}

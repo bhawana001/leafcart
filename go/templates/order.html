@@ -1,0 +1,16 @@
+{{define "content"}}{{with .Data}}
+<p role="status">Status: <strong id="order-status" data-url="/orders/{{.ID}}/status">{{.Status}}</strong></p>
+<ul>
+  {{range .Items}}<li>{{.Quantity}} x {{.Product.Name}} ({{money .Total}})</li>{{end}}
+</ul>
+{{if .Discount}}<p>Discount: -{{money .Discount}}</p>{{end}}
+<p><strong>Total: {{money .Total}}</strong></p>
+<p>Delivering to {{.Name}}, {{.Address}}, {{.Postcode}} on {{.DeliveryDate}}</p>
+{{if not .Cancelled}}
+<form method="post" action="/orders/{{.ID}}/cancel" onsubmit="return confirm('Cancel this order?')">
+  <button class="plain">Cancel order</button>
+</form>
+{{end}}
+<p><a href="/orders">All orders</a></p>
+<script src="/static/order.js"></script>
+{{end}}{{end}}

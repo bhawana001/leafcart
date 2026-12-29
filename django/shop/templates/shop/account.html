@@ -1,0 +1,4 @@
+{% extends "shop/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block heading %}{{ title }}{% endblock %}
+{% block content %}{% include "shop/form.html" with button=title %}{% endblock %}

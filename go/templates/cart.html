@@ -1,0 +1,39 @@
+{{define "content"}}{{with .Data}}
+{{if not .Items}}
+<p>Your cart is empty. <a href="/">Browse plants</a></p>
+{{else}}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Item</th><th>Price</th><th>Quantity</th><th>Total</th><th></th></tr>
+    </thead>
+    <tbody>
+      {{range .Items}}
+      <tr>
+        <td>{{.Product.Name}}</td>
+        <td>{{money .Product.Price}}</td>
+        <td>
+          <form method="post" action="/cart/{{.Product.ID}}/update">
+            <input type="number" name="quantity" min="1" max="20" value="{{.Quantity}}" aria-label="Quantity for {{.Product.Name}}">
+            <button class="plain">Update</button>
+          </form>
+        </td>
+        <td>{{money .Total}}</td>
+        <td><form method="post" action="/cart/{{.Product.ID}}/remove"><button class="plain">Remove</button></form></td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+<form class="inline-form" method="post" action="/cart/promo">
+  <label>Promo code<input name="code" required></label>
+  <button class="plain">Apply code</button>
+</form>
+<div class="totals">
+  <p>Subtotal: {{money .Subtotal}}</p>
+  {{if .Promo}}<p>Discount ({{.Promo}}): -{{money .Discount}}</p>{{end}}
+  <p><strong>Total: {{money .Total}}</strong></p>
+</div>
+<a href="/checkout">Go to checkout</a>
+{{end}}
+{{end}}{{end}}

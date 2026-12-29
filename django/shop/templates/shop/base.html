@@ -1,0 +1,33 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} | Leafcart</title>
+  <link rel="stylesheet" href="{% static 'shop/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'shop' %}">Leafcart</a>
+    <nav>
+      <a href="{% url 'shop' %}">Shop</a>
+      <a href="{% url 'cart' %}">Cart ({{ cart.count }})</a>
+      {% if user.is_authenticated %}
+      <a href="{% url 'orders' %}">My orders</a>
+      <span class="muted">{{ user.email }}</span>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="plain">Log out</button></form>
+      {% else %}
+      <a href="{% url 'login' %}">Log in</a>
+      <a href="{% url 'signup' %}">Sign up</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    <h1>{% block heading %}{% endblock %}</h1>
+    {% for message in messages %}
+    <p class="{% if message.tags == 'error' %}error{% else %}notice{% endif %}" role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

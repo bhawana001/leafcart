@@ -1,0 +1,14 @@
+{{define "content"}}{{with .Data}}
+{{if not .Cart.Items}}
+<p>Your cart is empty. <a href="/">Browse plants</a></p>
+{{else}}
+<p>Total to pay on delivery: <strong>{{money .Cart.Total}}</strong></p>
+<form class="stack" method="post">
+  <label>Full name<input name="name" value="{{.Name}}" autocomplete="name" required></label>
+  <label>Address<input name="address" value="{{.Address}}" autocomplete="street-address" required></label>
+  <label>Postcode<input name="postcode" value="{{.Postcode}}" inputmode="numeric" autocomplete="postal-code" required></label>
+  <label>Delivery date<input type="date" name="delivery_date" value="{{.Delivery}}" required></label>
+  <button>Place order</button>
+</form>
+{{end}}
+{{end}}{{end}}

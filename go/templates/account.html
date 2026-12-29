@@ -1,0 +1,7 @@
+{{define "content"}}
+<form class="stack" method="post">
+  <label>Email<input type="email" name="email" value="{{.Data}}" autocomplete="email" required></label>
+  <label>Password<input type="password" name="password" required></label>
+  <button>{{.Title}}</button>
+</form>
+{{end}}

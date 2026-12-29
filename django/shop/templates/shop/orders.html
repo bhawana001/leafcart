@@ -1,0 +1,25 @@
+{% extends "shop/base.html" %}
+{% load money %}
+{% block title %}My orders{% endblock %}
+{% block heading %}My orders{% endblock %}
+{% block content %}
+{% if not orders %}
+<p>You have no orders yet.</p>
+{% else %}
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Order</th><th>Delivery date</th><th>Total</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for order in orders %}
+      <tr>
+        <td><a href="{% url 'order' order.pk %}">#{{ order.number }}</a></td>
+        <td>{{ order.delivery_date|date:"Y-m-d" }}</td>
+        <td>{{ order.total|money }}</td>
+        <td>{{ order.status }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

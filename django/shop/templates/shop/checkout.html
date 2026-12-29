@@ -1,0 +1,12 @@
+{% extends "shop/base.html" %}
+{% load money %}
+{% block title %}Checkout{% endblock %}
+{% block heading %}Checkout{% endblock %}
+{% block content %}
+{% if not cart.count %}
+<p>Your cart is empty. <a href="{% url 'shop' %}">Browse plants</a></p>
+{% else %}
+<p>Total to pay on delivery: <strong>{{ cart.total|money }}</strong></p>
+{% include "shop/form.html" with button="Place order" %}
+{% endif %}
+{% endblock %}
